@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Journey Roast | Brazilian Dark Roast Coffee | Journey Roasters</title>
 <meta name="description" content="Journey Roast: a deep, rich dark roast from Brazil with notes of chocolate, caramel, and roasted almond. Freshly roasted in small batches by Journey Roasters.">
 <meta name="robots" content="index, follow">
@@ -234,8 +234,28 @@
   .social-icon{ display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid var(--line-on-dark); border-radius:50%; transition:border-color .3s var(--ease), color .3s var(--ease); color:rgba(255,255,255,0.7); }
   .social-icon:hover{ border-color:var(--gold); color:var(--gold); }
   .social-icon svg{ width:16px; height:16px; }
+
+  /* CRO additions */
+  .price-from{ margin-top:10px; font-size:13.5px; color:var(--text-muted); letter-spacing:0.01em; }
+  .price-from strong{ font-weight:500; color:var(--text); }
+  .purchase-note{ margin-top:8px; font-size:11.5px; line-height:1.5; color:var(--text-muted); letter-spacing:0.02em; }
+  .alt-roast{ background:var(--cream); padding:44px 0; border-top:1px solid var(--line); text-align:center; }
+  section.alt-roast{ padding:44px 0; }
+  .alt-roast .product-quote{ max-width:620px; margin:0 auto 30px; }
+  .alt-roast .product-quote q{ display:block; font-family:'Cormorant Garamond',serif; font-size:24px; line-height:1.4; quotes:none; color:var(--text); }
+  .alt-roast .product-quote cite{ display:block; margin-top:10px; font-style:normal; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); }
+  .alt-roast p.alt-line{ max-width:560px; margin:0 auto; font-size:14.5px; line-height:1.7; color:var(--text-muted); }
+  .alt-roast p.alt-line a{ color:var(--black); border-bottom:1px solid var(--gold); padding-bottom:1px; font-weight:400; }
+
+  .buy-now-link{ display:block; width:100%; margin-top:10px; padding:12px 0; background:none; border:0; border-bottom:0; font:400 12.5px 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .buy-now-link:hover{ color:var(--black); }
 </style>
 <script src="stock.js"></script>
+<script src="track.js" defer></script>
+<script src="cart.js" defer></script>
+
+<link rel="stylesheet" href="mobile.css" media="(max-width:700px)">
+<script src="mobile.js" defer></script>
 </head>
 <body>
 
@@ -277,7 +297,7 @@
           <img src="images/products/journey-roast/label.jpg" alt="">
         </button>
         <button class="gallery-thumb" aria-label="Show lifestyle view" data-view="images/products/journey-roast/lifestyle.jpg">
-          <img src="images/products/journey-roast/lifestyle.jpg" alt="">
+          <img src="images/products/journey-roast/lifestyle.jpg" alt="" onerror="this.parentNode.style.display='none'">
         </button>
       </div>
     </div>
@@ -285,6 +305,7 @@
     <div class="purchase-panel reveal">
       <span class="eyebrow">Single Origin · Brazil</span>
       <h1>Journey Roast</h1>
+      <p class="price-from"><strong>From $10.50</strong> · 8 oz &amp; 1 lb · whole bean or ground</p>
       <div class="product-meta-row">
         <span class="tag">Brazil</span>
         <span class="tag">Dark Roast</span>
@@ -307,7 +328,7 @@
 
       <div class="freshness-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 L14 9 L21 9 L15.5 13 L17.5 20 L12 16 L6.5 20 L8.5 13 L3 9 L10 9 Z"/></svg>
-        <p><strong>Freshness Guarantee.</strong> Every bag is roasted to order and shipped within 48 hours of roasting. If it's not fresh, we'll replace it — no questions asked.</p>
+        <p><strong>Freshness Guarantee.</strong> Every bag is roasted to order and shipped within days of roasting. If it's not fresh, we'll replace it — no questions asked.</p>
       </div>
 
       <div class="size-select">
@@ -345,11 +366,13 @@
       </div>
 
       <div class="purchase-cta" id="mainPurchaseCta">
-        <button class="btn btn-primary btn-block is-disabled" id="addToCartBtn">Buy Now</button>
+        <button class="btn btn-primary btn-block is-disabled" id="addToCartBtn">Select a Grind to Continue</button>
+        <button type="button" class="buy-now-link" id="buyNowBtn">Buy Now · skip the cart</button>
         <div class="purchase-secure">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/></svg>
           Secure checkout via Stripe · Free shipping over $40
         </div>
+        <p class="purchase-note">You'll review your full order total on Stripe's secure checkout page before you pay.</p>
       </div>
     </div>
   </div>
@@ -363,7 +386,7 @@
       <div class="info-item reveal">
         <svg class="info-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 6c6 8-4 10-2 18a10 10 0 1 0 14-2c1 8-6 12-6 12"/></svg>
         <h3>Roasted to Order</h3>
-        <p>We roast in small batches and ship within 48 hours, so what arrives is always close to peak freshness.</p>
+        <p>We roast in small batches and ship within days, so what arrives is always close to peak freshness.</p>
       </div>
       <div class="info-item reveal">
         <svg class="info-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><path d="M24 34 L24 44 M17 44 L31 44"/><circle cx="24" cy="20" r="4"/></svg>
@@ -379,6 +402,13 @@
   </div>
 </section>
 
+<section class="alt-roast">
+  <div class="container">
+    <div class="product-quote"><q>Smooth, chocolate, zero bitter. Their Brazilian is roasted to PERFECTION!</q><cite>Katie L., Danville IN</cite></div>
+    <p class="alt-line">Prefer something lighter and brighter? Try <a href="first-light.html">First Light</a> — a smooth Colombian medium roast with milk chocolate, caramel, and a gentle citrus finish.</p>
+  </div>
+</section>
+
 <!-- ============ STICKY PURCHASE BAR ============ -->
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-bar-info">
@@ -390,7 +420,7 @@
   </div>
   <div class="sticky-bar-actions">
     <span class="sticky-bar-price" id="stickyBarPrice">$10.50</span>
-    <button class="btn btn-primary is-disabled" id="stickyAddToCart">Buy Now</button>
+    <button class="btn btn-primary is-disabled" id="stickyAddToCart">Pick Grind</button>
   </div>
 </div>
 
@@ -401,10 +431,7 @@
       <div>
         <div class="footer-brand">Journey Roasters</div>
         <p class="footer-tagline">Coffee for the road ahead.</p>
-        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon" aria-label="Journey Roasters on Instagram" style="margin-top:22px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-        </a>
-      </div>
+        </div>
       <div class="footer-cols">
         <div class="footer-col">
           <h4>Shop</h4>
@@ -490,9 +517,9 @@
     totalPriceEl.textContent = formatPrice(selectedPrice);
     stickyBarPrice.textContent = formatPrice(selectedPrice);
     const sizeLabel = selectedSize === '8oz' ? '8 oz' : '1 lb';
-    const grindLabel = selectedGrind === 'ground' ? 'Ground' : selectedGrind === 'whole' ? 'Whole Bean' : 'Select Grind';
+    const grindLabel = selectedGrind === 'ground' ? 'Ground' : selectedGrind === 'whole' ? 'Whole Bean' : 'Pick Grind';
     stickyBarMeta.textContent = `${sizeLabel} · ${grindLabel} · Dark Roast`;
-    if (formatValueEl) formatValueEl.textContent = selectedGrind ? grindLabel : '—';
+    if (formatValueEl) formatValueEl.textContent = selectedGrind ? grindLabel : '—'; addToCartBtn.textContent = selectedGrind ? 'Add to Cart' : 'Select a Grind to Continue'; stickyAddToCart.textContent = selectedGrind ? 'Add to Cart' : 'Pick Grind';
   }
 
   sizeOptions.forEach(opt => {
@@ -544,8 +571,19 @@
     const sizeLinks = STRIPE_LINKS[selectedSize] || STRIPE_LINKS['8oz'];
     window.location.href = sizeLinks[selectedGrind] || sizeLinks.whole;
   }
-  document.getElementById('addToCartBtn').addEventListener('click', goToCheckout);
-  document.getElementById('stickyAddToCart').addEventListener('click', goToCheckout);
+  function needGrind(){ grindHint.classList.add('is-shown'); document.getElementById('grindOptions').scrollIntoView({ behavior:'smooth', block:'center' }); }
+  function addToCart(){
+    if (!selectedGrind) return needGrind();
+    if (!window.JRCart) return goToCheckout();
+    JRCart.add({ coffee:'journey-roast', size:selectedSize, grind:selectedGrind, qty:1 });
+  }
+  function buyNow(){
+    if (selectedGrind && window.JRTrack) JRTrack.event('begin_checkout', { coffee:'journey-roast', size:selectedSize, grind:selectedGrind, qty:1 });
+    goToCheckout();
+  }
+  document.getElementById('addToCartBtn').addEventListener('click', addToCart);
+  document.getElementById('stickyAddToCart').addEventListener('click', addToCart);
+  document.getElementById('buyNowBtn').addEventListener('click', buyNow);
 
   // ------------------------------------------------------------------
   // Sticky purchase bar — shows once the main Buy Now button
