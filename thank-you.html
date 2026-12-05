@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | Journey Roasters</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --black:#0F0F0F; --gold:#C7A25A; --cream:#F6F3EE; --text:#222; --muted:#6B6B63; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--cream); color:var(--text); font-family:'Inter',-apple-system,sans-serif; font-weight:300; line-height:1.7; }
+  header{ padding:22px 28px; }
+  header a{ font-family:'Cormorant Garamond',serif; font-size:20px; letter-spacing:.14em; text-transform:uppercase; color:var(--black); text-decoration:none; }
+  main{ flex:1; display:flex; align-items:center; justify-content:center; padding:24px 20px 72px; text-align:center; }
+  .card{ max-width:520px; }
+  .eyebrow{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+  h1{ font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(38px,8vw,54px); line-height:1.05; margin:12px 0 16px; color:var(--black); }
+  p{ margin:0 0 12px; color:var(--muted); font-size:16px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 30px; margin-top:18px; background:var(--gold); color:var(--black); font-size:12.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:500; border-radius:2px; text-decoration:none; }
+  a{ color:inherit; }
+</style>
+</head>
+<body>
+<header><a href="/">Journey Roasters</a></header>
+<main>
+  <div class="card">
+    <span class="eyebrow">Order received</span>
+    <h1>Thank you.</h1>
+    <p>Your order is in, and Caleb is on it. Every bag is roasted in small batches in Danville, Indiana.</p>
+    <p>Questions about your order? Email <a href="mailto:clowe2605@gmail.com">clowe2605@gmail.com</a>.</p>
+    <a class="btn" href="shop.html">Keep Shopping</a>
+  </div>
+</main>
+<script src="track.js"></script>
+<script src="cart.js"></script>
+<script>
+  // A paid Stripe checkout sends people here with ?session_id=...; their cart is done, so empty it.
+  if (/[?&]session_id=/.test(location.search)) {
+    if (window.JRCart) JRCart.clear(); else { try { localStorage.removeItem('jr-cart-v1'); } catch (e) {} }
+  }
+</script>
+</body>
+</html>
