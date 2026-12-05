@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store Numbers | Journey Roasters</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96">
+<style>
+  :root{ --black:#0F0F0F; --gold:#C7A25A; --cream:#F6F3EE; --text:#222; --muted:#6B6B63; --line:rgba(15,15,15,.1); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#fff; color:var(--text); font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.5; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:28px 20px 60px; }
+  h1{ font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:34px; margin:0 0 4px; }
+  .muted{ color:var(--muted); font-size:13.5px; }
+  form{ display:flex; gap:10px; margin:28px 0; flex-wrap:wrap; }
+  input{ flex:1 1 220px; min-height:46px; padding:0 14px; border:1px solid var(--line); border-radius:2px; font:inherit; }
+  button{ min-height:46px; padding:0 26px; border:0; border-radius:2px; background:var(--gold); color:var(--black); font:500 12.5px Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .err{ color:#8a2d2d; font-size:14px; min-height:20px; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:22px 0; }
+  .card{ background:var(--cream); padding:18px 20px; border-radius:2px; }
+  .card h2{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500; margin:0 0 8px; }
+  .card .n{ font-family:"Cormorant Garamond",Georgia,serif; font-size:40px; line-height:1; color:var(--black); }
+  .card .s{ font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .range{ display:flex; gap:8px; margin:26px 0 0; }
+  .range button{ background:#fff; border:1px solid var(--line); color:var(--text); min-height:38px; padding:0 16px; }
+  .range button.on{ border-color:var(--gold); background:var(--cream); }
+  .tablewrap{ overflow-x:auto; margin-top:22px; }
+  table{ border-collapse:collapse; width:100%; min-width:640px; font-size:14px; }
+  th,td{ padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child,td:first-child{ text-align:left; }
+  th{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Store numbers</h1>
+  <p class="muted">Visitors, add-to-cart and purchases for journeyroasting.com. Private page: you need the stats password.</p>
+
+  <form id="login">
+    <label for="pw" style="position:absolute;left:-9999px">Stats password</label>
+    <input id="pw" type="password" placeholder="Stats password" autocomplete="current-password" required>
+    <button type="submit">View numbers</button>
+  </form>
+  <div class="err" id="err" role="alert"></div>
+
+  <div id="out" hidden>
+    <div class="range" role="group" aria-label="Date range">
+      <button type="button" data-d="7" class="on">Last 7 days</button>
+      <button type="button" data-d="30">Last 30 days</button>
+      <button type="button" data-d="120">All</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="muted">A &ldquo;visitor&rdquo; is counted once per day (anonymously), so someone who returns on another day counts again. Purchases and revenue come straight from Stripe. Your own visits aren&rsquo;t counted if you&rsquo;ve opened any page once with <b>?notrack=1</b> on the end of the address.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Day</th><th>Visitors</th><th>Viewed a coffee</th><th>Added to cart</th><th>Started checkout</th><th>Purchases</th><th>Revenue</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</div>
+<script>
+(function () {
+  var pwEl = document.getElementById('pw'), err = document.getElementById('err'), out = document.getElementById('out');
+  var days = [], range = 7;
+  function usd(n) { return '$' + Number(n || 0).toFixed(2); }
+  function sum(rows, k) { return rows.reduce(function (a, r) { return a + Number(r[k] || 0); }, 0); }
+  function pct(a, b) { return b ? (a / b * 100).toFixed(1) + '%' : '—'; }
+
+  function draw() {
+    var rows = days.slice(0, range);
+    var v = sum(rows, 'visitors'), a = sum(rows, 'add_to_cart_visitors'), p = sum(rows, 'purchases');
+    document.getElementById('cards').innerHTML =
+      card('Visitors', v, 'people-days') +
+      card('Added to cart', sum(rows, 'add_to_cart_events'), a + ' visitors · ' + pct(a, v) + ' of visitors') +
+      card('Started checkout', sum(rows, 'checkouts_started'), '') +
+      card('Purchases', p, usd(sum(rows, 'revenue_usd')) + ' revenue · ' + pct(p, v) + ' of visitors');
+    document.getElementById('rows').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r.day + '</td><td>' + r.visitors + '</td><td>' + r.product_page_visitors + '</td><td>' + r.add_to_cart_events +
+        '</td><td>' + r.checkouts_started + '</td><td>' + r.purchases + '</td><td>' + usd(r.revenue_usd) + '</td></tr>';
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:#6B6B63">No data yet.</td></tr>';
+  }
+  function card(t, n, s) { return '<div class="card"><h2>' + t + '</h2><div class="n">' + n + '</div><div class="s">' + s + '</div></div>'; }
+
+  function fetchStats(pw) {
+    err.textContent = '';
+    return fetch('/api/stats', { headers: { 'x-stats-password': pw } }).then(function (r) {
+      if (r.status === 401) throw new Error('That password isn’t right.');
+      if (r.status === 503) throw new Error('Stats aren’t set up yet (see SETUP-CART-AND-ANALYTICS.md).');
+      if (!r.ok) throw new Error('Couldn’t load the numbers. Try again in a minute.');
+      return r.json();
+    }).then(function (d) {
+      days = d.days || []; out.hidden = false; document.getElementById('login').hidden = true;
+      try { sessionStorage.setItem('jr-stats-pw', pw); } catch (e) {}
+      draw();
+    }).catch(function (e) { err.textContent = e.message; try { sessionStorage.removeItem('jr-stats-pw'); } catch (x) {} });
+  }
+  document.getElementById('login').addEventListener('submit', function (e) { e.preventDefault(); fetchStats(pwEl.value); });
+  [].forEach.call(document.querySelectorAll('.range button'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('.range button'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); range = +b.getAttribute('data-d'); draw();
+    });
+  });
+  try { var saved = sessionStorage.getItem('jr-stats-pw'); if (saved) fetchStats(saved); } catch (e) {}
+})();
+</script>
+</body>
+</html>
