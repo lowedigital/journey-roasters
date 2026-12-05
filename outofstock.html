@@ -2,10 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">Currently Sold Out | Journey Roasters</title>
-<meta name="description" content="This coffee is sold out while we roast the next small batch. Take a look at our other coffee or check back soon.">
-<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>First Light | Colombian Specialty Coffee | Journey Roasters</title>
+<meta name="description" content="First Light: a smooth, approachable medium roast from Colombia with notes of milk chocolate, caramel, roasted almond, and subtle citrus. Freshly roasted in small batches.">
+<link rel="canonical" href="https://www.journeyroasting.com/first-light.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="First Light — Journey Roasters">
+<meta property="og:description" content="A smooth, approachable Colombian medium roast with notes of milk chocolate, caramel, roasted almond, and subtle citrus. Freshly roasted in small batches.">
+<meta property="og:url" content="https://www.journeyroasting.com/first-light.html">
+<meta property="og:image" content="https://www.journeyroasting.com/images/products/first-light/main.jpg">
+<meta property="og:image:alt" content="First Light Colombian coffee from Journey Roasters">
+<meta property="og:site_name" content="Journey Roasters">
+<meta property="og:locale" content="en_US">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First Light — Journey Roasters">
+<meta name="twitter:description" content="A smooth Colombian medium roast with notes of milk chocolate, caramel, roasted almond, and subtle citrus.">
+<meta name="twitter:image" content="https://www.journeyroasting.com/images/products/first-light/main.jpg">
+<meta name="twitter:image:alt" content="First Light Colombian coffee from Journey Roasters">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+
+  "name": "First Light",
+  "description": "First Light is one of two signature coffees from Journey Roasters. This Colombia single-origin medium roast is freshly roasted in small batches in Central Indiana, with notes of milk chocolate, caramel, and subtle citrus.",
+
+  "image": [
+    "https://www.journeyroasting.com/images/products/first-light/main.jpg",
+    "https://www.journeyroasting.com/images/products/first-light/label.jpg",
+    "https://www.journeyroasting.com/images/products/first-light/lifestyle.jpg"
+  ],
+
+  "brand": {
+    "@type": "Brand",
+    "@id": "https://www.www.journeyroasting.com/#brand",
+    "name": "Journey Roasters"
+  },
+
+  "manufacturer": {
+    "@type": "Organization",
+    "@id": "https://www.www.journeyroasting.com/#business",
+    "name": "Journey Roasters",
+    "url": "https://www.www.journeyroasting.com/"
+  },
+
+  "category": "Coffee",
+  "sku": "FIRST-LIGHT",
+
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "10.50",
+    "highPrice": "18.00",
+    "offerCount": "2",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.journeyroasting.com/first-light.html"
+  }
+}
+</script>
+
+<link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
+<link rel="shortcut icon" href="favicons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Journey">
+<link rel="manifest" href="favicons/site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,231 +78,81 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --black:#0F0F0F; --white:#FFFFFF; --gold:#C7A25A; --gold-soft:#DCC493;
-    --cream:#F6F3EE; --text:#222222; --text-muted:#6B6B63;
-    --line:rgba(15,15,15,0.08); --line-on-dark:rgba(255,255,255,0.14);
-    --container:1280px; --ease:cubic-bezier(.22,.61,.36,1);
-  }
-  *,*::before,*::after{ box-sizing:border-box; }
-  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ transition-duration:0.001ms !important; animation-duration:0.001ms !important; } }
-  body{ margin:0; background:var(--white); color:var(--text); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; font-weight:300; line-height:1.6; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; }
-  img,svg{ display:block; max-width:100%; }
-  a{ color:inherit; text-decoration:none; }
-  h1,h2,h3,h4{ font-family:'Cormorant Garamond',serif; font-weight:500; margin:0; letter-spacing:0.01em; }
-  p{ margin:0; }
-  button{ font-family:inherit; cursor:pointer; }
-  .container{ max-width:var(--container); margin:0 auto; padding:0 32px; width:100%; }
-  @media(max-width:640px){ .container{ padding:0 20px; } }
-  .eyebrow{ font-family:'Inter',sans-serif; font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+  :root{--black:#0F0F0F;--white:#FFFFFF;--gold:#C7A25A;--gold-soft:#DCC493;--cream:#F6F3EE;--text:#222222;--text-muted:#6B6B63;--line:rgba(15,15,15,0.08);--line-on-dark:rgba(255,255,255,0.14);--container:1280px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+  body{margin:0;background:var(--white);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0;letter-spacing:.01em}p{margin:0}ul{margin:0;padding:0;list-style:none}button{font-family:inherit;cursor:pointer}.container{max-width:var(--container);margin:0 auto;padding:0 32px}@media(max-width:640px){.container{padding:0 20px}}.eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;border-radius:2px;border:1px solid transparent;transition:all .35s var(--ease);white-space:nowrap}.btn-primary{background:var(--gold);color:var(--black)}.btn-primary:hover{background:var(--gold-soft);transform:translateY(-1px)}.btn-outline-dark{border-color:rgba(255,255,255,.55);color:var(--white)}.btn-outline-dark:hover{border-color:var(--white);background:rgba(255,255,255,.06)}.btn-outline-light{border-color:var(--black);color:var(--black)}.btn-outline-light:hover{background:var(--black);color:var(--white)}.btn-block{width:100%}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.btn.is-disabled{opacity:.45}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.is-visible{opacity:1;transform:translateY(0)}
+  .site-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:13px 40px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}@media(max-width:640px){.site-nav{padding:14px 20px}}.brand{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--black)}.nav-links{display:flex;gap:44px;align-items:center}.nav-links a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:400;position:relative;padding-bottom:4px}.nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}.nav-links a:hover::after{width:100%}.nav-right{display:flex;align-items:center;gap:22px}.nav-shop-btn{padding:11px 24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;background:var(--gold);border:1px solid var(--gold);color:var(--black);border-radius:2px;transition:all .35s var(--ease)}.nav-shop-btn:hover{background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-1px)}.nav-toggle{display:none;background:none;border:0;width:26px;height:20px;position:relative}.nav-toggle span{position:absolute;left:0;right:0;height:1px;background:var(--black);transition:all .3s var(--ease)}.nav-toggle span:nth-child(1){top:0}.nav-toggle span:nth-child(2){top:9px}.nav-toggle span:nth-child(3){top:18px}.nav-toggle.is-open span:nth-child(1){transform:translateY(9px) rotate(45deg)}.nav-toggle.is-open span:nth-child(2){opacity:0}.nav-toggle.is-open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.mobile-nav{position:fixed;inset:0;background:var(--black);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease)}.mobile-nav.is-open{opacity:1;visibility:visible}.mobile-nav a{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream)}@media(max-width:900px){.nav-links{display:none}.nav-shop-btn{display:none}.nav-toggle{display:block}}
+  .breadcrumb{padding:96px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}.breadcrumb a{color:var(--text-muted);transition:color .3s var(--ease)}.breadcrumb a:hover{color:var(--black)}.breadcrumb span{margin:0 8px;color:var(--line)}
+  .product-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:22px 0 70px;align-items:start}@media(max-width:940px){.product-layout{grid-template-columns:1fr;gap:36px;padding-bottom:48px}}.gallery-main{background:var(--cream);aspect-ratio:1/1;overflow:hidden;position:relative}.gallery-main img{width:100%;height:100%;object-fit:cover;display:block}.gallery-thumbs{display:flex;gap:10px;margin-top:10px}.gallery-thumb{width:68px;height:68px;border:1px solid var(--line);background:var(--cream);cursor:pointer;padding:0;overflow:hidden;transition:border-color .3s var(--ease)}.gallery-thumb.is-active{border-color:var(--gold)}.gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+  .purchase-panel{position:relative}.purchase-panel .eyebrow{display:block;margin-bottom:8px}.purchase-panel h1{font-size:clamp(30px,3.4vw,42px);line-height:1.06}.purchase-panel .tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--text-muted);margin-top:6px}.product-meta-row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--line);padding:6px 12px;border-radius:20px}.product-desc{margin-top:14px;color:var(--text-muted);font-size:15px;line-height:1.7;max-width:52ch}.notes-row{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}.note-chip{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text)}.note-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .detail-list{margin-top:20px;border-top:1px solid var(--line)}.detail-row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}.detail-row dt{color:var(--text-muted)}.detail-row dd{margin:0;text-align:right;font-weight:400}.freshness-note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 16px;background:var(--cream);border-radius:2px}.freshness-note svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;margin-top:2px}.freshness-note p{font-size:13.5px;color:var(--text-muted);line-height:1.65}.freshness-note strong{color:var(--text);font-weight:500}
+  .size-select{margin-top:22px}.field-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;display:block}.size-options{display:flex;gap:10px}.size-option{flex:1;border:1px solid var(--line);padding:12px;text-align:center;background:var(--white);transition:all .3s var(--ease)}.size-option:hover{border-color:var(--gold)}.size-option.is-active{border-color:var(--gold);background:var(--cream)}.size-option .size-label{font-size:14px;font-weight:400}.size-option .size-price{font-family:'Cormorant Garamond',serif;font-size:20px;margin-top:4px}.grind-hint{margin-top:8px;font-size:12px;color:#D98C7B;display:none}.grind-hint.is-shown{display:block}
+  .qty-row{display:flex;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap}.total-price{font-family:'Cormorant Garamond',serif;font-size:24px}.purchase-cta{margin-top:20px;display:flex;flex-direction:column;gap:10px}.purchase-secure{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-muted);margin-top:6px;letter-spacing:.02em}.purchase-secure svg{width:14px;height:14px;color:var(--gold)}
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:13px 40px;gap:18px;transform:translateY(110%);transition:transform .4s var(--ease)}.sticky-bar.is-shown{transform:translateY(0)}.sticky-bar-info{display:flex;align-items:center;gap:16px}.sticky-bar-info svg{width:34px;height:34px}.sticky-bar-name{font-family:'Cormorant Garamond',serif;font-size:18px}.sticky-bar-meta{font-size:12px;color:var(--text-muted)}.sticky-bar-actions{display:flex;align-items:center;gap:16px}.sticky-bar-price{font-family:'Cormorant Garamond',serif;font-size:19px}@media(max-width:640px){.sticky-bar{padding:14px 20px}.sticky-bar-meta{display:none}}
+  section.info-section{padding:60px 0;border-top:1px solid var(--line)}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}@media(max-width:800px){.info-grid{grid-template-columns:1fr;gap:28px}}.info-item h3{font-size:19px}.info-item p{margin-top:8px;color:var(--text-muted);font-size:14px;line-height:1.7}.info-icon{width:28px;height:28px;color:var(--gold);margin-bottom:12px}
+  .site-footer{background:var(--black);color:rgba(255,255,255,.6);padding:52px 0 26px}.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;padding-bottom:32px;border-bottom:1px solid var(--line-on-dark)}.footer-brand{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}.footer-tagline{margin-top:12px;font-size:14px;color:rgba(255,255,255,.4);max-width:28ch}.footer-cols{display:flex;gap:46px;flex-wrap:wrap}.footer-col h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:500;margin-bottom:12px}.footer-col a{display:block;font-size:13.5px;color:rgba(255,255,255,.55);margin-top:8px;transition:color .3s var(--ease)}.footer-col a:hover{color:var(--gold-soft)}.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:18px;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(255,255,255,.35)}.social-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line-on-dark);border-radius:50%;transition:border-color .3s var(--ease),color .3s var(--ease);color:rgba(255,255,255,.7)}.social-icon:hover{border-color:var(--gold);color:var(--gold)}.social-icon svg{width:16px;height:16px}
 
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 28px; font-size:12.5px; letter-spacing:0.13em; text-transform:uppercase; font-weight:500; border-radius:2px; border:1px solid transparent; transition:all .35s var(--ease); white-space:nowrap; }
-  .btn-primary{ background:var(--gold); color:var(--black); }
-  .btn-primary:hover{ background:var(--gold-soft); transform:translateY(-1px); }
-  .btn-outline-light{ border-color:var(--black); color:var(--black); }
-  .btn-outline-light:hover{ background:var(--black); color:var(--white); }
-  .btn:focus-visible, a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  /* CRO additions */
+  .price-from{ margin-top:10px; font-size:13.5px; color:var(--text-muted); letter-spacing:0.01em; }
+  .price-from strong{ font-weight:500; color:var(--text); }
+  .purchase-note{ margin-top:8px; font-size:11.5px; line-height:1.5; color:var(--text-muted); letter-spacing:0.02em; }
+  .alt-roast{ background:var(--cream); padding:44px 0; border-top:1px solid var(--line); text-align:center; }
+  section.alt-roast{ padding:44px 0; }
+  .alt-roast .product-quote{ max-width:620px; margin:0 auto 30px; }
+  .alt-roast .product-quote q{ display:block; font-family:'Cormorant Garamond',serif; font-size:24px; line-height:1.4; quotes:none; color:var(--text); }
+  .alt-roast .product-quote cite{ display:block; margin-top:10px; font-style:normal; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); }
+  .alt-roast p.alt-line{ max-width:560px; margin:0 auto; font-size:14.5px; line-height:1.7; color:var(--text-muted); }
+  .alt-roast p.alt-line a{ color:var(--black); border-bottom:1px solid var(--gold); padding-bottom:1px; font-weight:400; }
 
-  /* Nav (shared with the rest of the site) */
-  .site-nav{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:13px 40px; background:rgba(255,255,255,0.92); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); }
-  @media(max-width:640px){ .site-nav{ padding:14px 20px; } }
-  .brand{ font-family:'Cormorant Garamond',serif; font-size:20px; letter-spacing:0.14em; text-transform:uppercase; color:var(--black); }
-  .nav-links{ display:flex; gap:44px; align-items:center; }
-  .nav-links a{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); font-weight:400; position:relative; padding-bottom:4px; }
-  .nav-links a::after{ content:''; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--gold); transition:width .35s var(--ease); }
-  .nav-links a:hover::after{ width:100%; }
-  .nav-right{ display:flex; align-items:center; gap:22px; }
-  .nav-shop-btn{ padding:11px 24px; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; background:var(--gold); border:1px solid var(--gold); color:var(--black); border-radius:2px; transition:all .35s var(--ease); }
-  .nav-shop-btn:hover{ background:var(--gold-soft); border-color:var(--gold-soft); transform:translateY(-1px); }
-  .nav-toggle{ display:none; background:none; border:0; width:26px; height:20px; position:relative; }
-  .nav-toggle span{ position:absolute; left:0; right:0; height:1px; background:var(--black); transition:all .3s var(--ease); }
-  .nav-toggle span:nth-child(1){ top:0; } .nav-toggle span:nth-child(2){ top:9px; } .nav-toggle span:nth-child(3){ top:18px; }
-  .nav-toggle.is-open span:nth-child(1){ transform:translateY(9px) rotate(45deg); }
-  .nav-toggle.is-open span:nth-child(2){ opacity:0; }
-  .nav-toggle.is-open span:nth-child(3){ transform:translateY(-9px) rotate(-45deg); }
-  .mobile-nav{ position:fixed; inset:0; background:var(--black); z-index:99; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; opacity:0; visibility:hidden; transition:opacity .4s var(--ease); }
-  .mobile-nav.is-open{ opacity:1; visibility:visible; }
-  .mobile-nav a{ font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--cream); }
-  @media(max-width:900px){ .nav-links{ display:none; } .nav-shop-btn{ display:none; } .nav-toggle{ display:block; } }
-
-  /* Page */
-  main{ flex:1; padding:150px 0 90px; }
-  .oos{ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:72px; align-items:center; max-width:1040px; margin:0 auto; }
-  .oos-media{ position:relative; background:var(--cream); border-radius:2px; aspect-ratio:4/5; overflow:hidden; }
-  .oos-media img{ width:100%; height:100%; object-fit:cover; opacity:.6; filter:grayscale(.35); }
-  .oos-media.no-image{ display:none; }
-  .oos.no-media{ grid-template-columns:1fr; max-width:620px; }
-  .oos-badge{ position:absolute; top:18px; left:18px; background:var(--black); color:var(--white); font:500 11px/1 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:9px 13px; border-radius:2px; }
-  .oos-copy .eyebrow{ display:block; margin-bottom:16px; }
-  .oos-copy h1{ font-size:clamp(40px,5.2vw,64px); line-height:1.05; }
-  .oos-lede{ margin-top:22px; font-size:17px; color:var(--text); max-width:46ch; }
-  .oos-sub{ margin-top:14px; font-size:15px; color:var(--text-muted); max-width:46ch; }
-  .oos-actions{ margin-top:34px; display:flex; flex-wrap:wrap; gap:14px; }
-  .oos-notify{ margin-top:30px; padding-top:22px; border-top:1px solid var(--line); font-size:14px; color:var(--text-muted); max-width:46ch; }
-  .oos-notify a{ color:var(--text); border-bottom:1px solid var(--gold); padding-bottom:1px; }
-  .oos-notify a:hover{ color:var(--black); border-bottom-color:var(--black); }
-  .oos-back{ display:none; margin-bottom:22px; padding:14px 18px; background:var(--cream); border-left:2px solid var(--gold); font-size:14.5px; color:var(--text); max-width:46ch; }
-  .oos-back.is-shown{ display:block; }
-  @media(max-width:820px){
-    main{ padding:112px 0 64px; }
-    .oos{ grid-template-columns:1fr; gap:34px; }
-    .oos-media{ aspect-ratio:16/11; }
-  }
-
-  /* Footer (shared) */
-  .site-footer{ background:var(--black); color:rgba(255,255,255,0.6); padding:52px 0 26px; }
-  .footer-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:28px; padding-bottom:32px; border-bottom:1px solid var(--line-on-dark); }
-  .footer-brand{ font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:0.14em; text-transform:uppercase; color:var(--white); }
-  .footer-tagline{ margin-top:12px; font-size:14px; color:rgba(255,255,255,0.4); max-width:28ch; }
-  .footer-cols{ display:flex; gap:46px; flex-wrap:wrap; }
-  .footer-col h4{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:12px; }
-  .footer-col a{ display:block; font-size:13.5px; color:rgba(255,255,255,0.55); margin-top:8px; transition:color .3s var(--ease); }
-  .footer-col a:hover{ color:var(--gold-soft); }
-  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:18px; flex-wrap:wrap; gap:14px; font-size:12px; color:rgba(255,255,255,0.35); }
+  .buy-now-link{ display:block; width:100%; margin-top:10px; padding:12px 0; background:none; border:0; border-bottom:0; font:400 12.5px 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .buy-now-link:hover{ color:var(--black); }
 </style>
+<script src="stock.js"></script>
+<script src="track.js" defer></script>
+<script src="cart.js" defer></script>
+
+<link rel="stylesheet" href="mobile.css" media="(max-width:700px)">
+<script src="mobile.js" defer></script>
 </head>
 <body>
-
-<nav class="site-nav">
-  <a href="/" class="brand">Journey Roasters</a>
-  <div class="nav-links">
-    <a href="shop.html">Shop</a>
-    <a href="/#story">Our Story</a>
-    <a href="/#reviews">Reviews</a>
-  </div>
-  <div class="nav-right">
-    <a href="shop.html" class="nav-shop-btn">Shop</a>
-  </div>
-  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-nav" id="mobileNav">
-  <a href="shop.html">Shop</a>
-  <a href="/#story">Our Story</a>
-  <a href="/#reviews">Reviews</a>
-</div>
-
-<main>
+<nav class="site-nav"><a href="/" class="brand">Journey Roasters</a><div class="nav-links"><a href="shop.html">Shop</a><a href="/#story">Our Story</a><a href="/#reviews">Reviews</a></div><div class="nav-right"><a href="#mainPurchaseCta" class="nav-shop-btn">Buy Now</a></div><button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button></nav>
+<div class="mobile-nav" id="mobileNav"><a href="shop.html">Shop</a><a href="/#story">Our Story</a><a href="/#reviews">Reviews</a><a href="#mainPurchaseCta" class="btn btn-primary">Buy Now</a></div>
+<div class="container">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span>First Light</p>
+<div class="product-layout">
+<div class="reveal"><div class="gallery-main" id="galleryMain"><img id="galleryMainImg" src="images/products/first-light/main.jpg" alt="First Light coffee bag"></div><div class="gallery-thumbs"><button class="gallery-thumb is-active" aria-label="Show bag view" data-view="images/products/first-light/main.jpg"><img src="images/products/first-light/main.jpg" alt=""></button><button class="gallery-thumb" aria-label="Show label detail view" data-view="images/products/first-light/label.jpg"><img src="images/products/first-light/label.jpg" alt=""></button><button class="gallery-thumb" aria-label="Show lifestyle view" data-view="images/products/first-light/lifestyle.jpg"><img src="images/products/first-light/lifestyle.jpg" alt="" onerror="this.parentNode.style.display='none'"></button></div></div>
+<div class="purchase-panel reveal"><span class="eyebrow">Single Origin · Colombia</span><h1>First Light</h1><p class="tagline">The quiet optimism of a new morning.</p><p class="price-from"><strong>From $10.50</strong> · 8 oz &amp; 1 lb · whole bean or ground</p><div class="product-meta-row"><span class="tag">Colombia</span><span class="tag">Medium Roast</span><span class="tag">Whole Bean</span></div><p class="product-desc">A smooth, approachable medium roast crafted to be the perfect start to your day. Balanced notes of milk chocolate, caramel, and roasted almond meet a gentle citrus brightness for a clean, sweet finish — built for clarity and consistency over bold intensity, whether brewed as drip, pour-over, French press, AeroPress, or espresso.</p>
+<div class="notes-row"><div class="note-chip"><span class="note-dot"></span>Milk Chocolate</div><div class="note-chip"><span class="note-dot"></span>Caramel</div><div class="note-chip"><span class="note-dot"></span>Roasted Almond</div><div class="note-chip"><span class="note-dot"></span>Subtle Citrus</div></div>
+<dl class="detail-list"><div class="detail-row"><dt>Origin</dt><dd>Colombia</dd></div><div class="detail-row"><dt>Roast Level</dt><dd>Medium</dd></div><div class="detail-row"><dt>Body</dt><dd>Medium</dd></div><div class="detail-row"><dt>Acidity</dt><dd>Bright, Balanced</dd></div><div class="detail-row"><dt>Format</dt><dd id="formatValue">—</dd></div></dl>
+<div class="freshness-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 L14 9 L21 9 L15.5 13 L17.5 20 L12 16 L6.5 20 L8.5 13 L3 9 L10 9 Z"/></svg><p><strong>Freshness Guarantee.</strong> Every bag is roasted to order and shipped within days of roasting. If it's not fresh, we'll replace it — no questions asked.</p></div>
+<div class="size-select"><span class="field-label">Size</span><div class="size-options" id="sizeOptions"><button class="size-option is-active" data-size="8oz" data-price="10.5"><div class="size-label">8 oz</div><div class="size-price">$10.50</div></button><button class="size-option" data-size="1lb" data-price="18"><div class="size-label">1 lb</div><div class="size-price">$18</div></button></div></div>
+<div class="size-select" style="margin-top:18px;"><span class="field-label">Grind</span><div class="size-options" id="grindOptions"><button class="size-option" data-grind="whole"><div class="size-label">Whole Bean</div></button><button class="size-option" data-grind="ground"><div class="size-label">Ground</div></button></div><p class="grind-hint" id="grindHint">Please select Whole Bean or Ground to continue.</p></div>
+<div class="qty-row"><div><span class="field-label">Total</span><div class="total-price" id="totalPrice">$10.50</div></div></div>
+<div class="purchase-cta" id="mainPurchaseCta"><button class="btn btn-primary btn-block is-disabled" id="addToCartBtn">Select a Grind to Continue</button><button type="button" class="buy-now-link" id="buyNowBtn">Buy Now · skip the cart</button><div class="purchase-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/></svg>Secure checkout via Stripe · Free shipping over $40</div>
+        <p class="purchase-note">You'll review your full order total on Stripe's secure checkout page before you pay.</p></div></div></div></div>
+<section class="info-section"><div class="container"><div class="info-grid"><div class="info-item reveal"><svg class="info-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="26" r="10"/><path d="M24 8 v6 M24 40 v0 M8 26 h4 M40 26 h-4 M12.5 14.5 l3 3 M35.5 14.5 l-3 3"/></svg><h3>A Gentle Start</h3><p>Built for clarity, sweetness, and consistency over bold intensity — the easy, comforting cup that starts your day right.</p></div><div class="info-item reveal"><svg class="info-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><path d="M24 34 L24 44 M17 44 L31 44"/><circle cx="24" cy="20" r="4"/></svg><h3>Bright, Balanced Colombia</h3><p>Sourced from Colombia for a medium body and a bright, balanced acidity that stays smooth from first sip to last.</p></div><div class="info-item reveal"><svg class="info-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 10 h20 l-4 14 a8 8 0 0 1-6 6h-0 a8 8 0 0 1-6-6z"/><path d="M20 38 h8 M24 30 v8"/></svg><h3>Brews Beautifully, However You Like It</h3><p>Drip, pour-over, French press, AeroPress, or espresso — First Light holds its balance across every method. See our <a href="/#brewing" style="border-bottom:1px solid #C7A25A;">brewing guide</a>.</p></div></div></div></section>
+<section class="alt-roast">
   <div class="container">
-    <div class="oos" id="oosGrid">
-      <div class="oos-media" id="oosMedia">
-        <img id="oosImg" src="images/products/journey-roast/main.jpg" alt="" onerror="document.getElementById('oosMedia').classList.add('no-image');document.getElementById('oosGrid').classList.add('no-media')">
-        <span class="oos-badge">Sold Out</span>
-      </div>
-
-      <div class="oos-copy">
-        <span class="eyebrow" id="oosEyebrow">Sold Out For Now</span>
-        <h1 id="oosTitle">This coffee is sold out</h1>
-
-        <div class="oos-back" id="oosBack" role="status">
-          Good news: <span id="oosBackName">this coffee</span> is back in stock. <a href="shop.html" id="oosBackLink" style="border-bottom:1px solid var(--gold);">Shop it now</a>.
-        </div>
-
-        <p class="oos-lede" id="oosLede">We roast in small batches, and this one has sold through. We're working on the next roast.</p>
-        <p class="oos-sub">Everything we sell is roasted fresh to order, so we'd rather make you wait a little than ship something that's been sitting on a shelf.</p>
-
-        <div class="oos-actions">
-          <a href="shop.html" class="btn btn-primary" id="oosOtherBtn">Shop our other coffee</a>
-          <a href="/" class="btn btn-outline-light">Back to home</a>
-        </div>
-
-        <p class="oos-notify">
-          Want to know when it's back? <a href="mailto:clowe2605@gmail.com?subject=Notify%20me%20when%20it%27s%20back%20in%20stock" id="oosNotify">Send us a quick email</a> and we'll let you know.
-        </p>
-      </div>
-    </div>
+    <p class="alt-line">Prefer something bolder and deeper? Try <a href="journey-roast.html">Journey Roast</a> — a rich Brazilian dark roast with chocolate, caramel, and roasted almond.</p>
   </div>
-</main>
+</section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <div class="footer-brand">Journey Roasters</div>
-        <p class="footer-tagline">Coffee for the road ahead.</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Shop</h4>
-          <a href="shop.html">All Coffee</a>
-          <a href="journey-roast.html">Journey Roast</a>
-          <a href="first-light.html">First Light</a>
-        </div>
-        <div class="footer-col">
-          <h4>Learn</h4>
-          <a href="/#story">Our Story</a>
-          <a href="/#brewing">Brewing</a>
-          <a href="/#reviews">Reviews</a>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <a href="mailto:clowe2605@gmail.com">clowe2605@gmail.com</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span id="footerYear">© 2026 Journey Roasters. All rights reserved.</span>
-      <span>Roasted in small batches, always.</span>
-    </div>
-  </div>
-</footer>
-
+<div class="sticky-bar" id="stickyBar"><div class="sticky-bar-info"><img src="images/products/first-light/main.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:2px;"><div><div class="sticky-bar-name">First Light</div><div class="sticky-bar-meta" id="stickyBarMeta">8 oz · Whole Bean · Medium Roast</div></div></div><div class="sticky-bar-actions"><span class="sticky-bar-price" id="stickyBarPrice">$10.50</span><button class="btn btn-primary is-disabled" id="stickyAddToCart">Pick Grind</button></div></div>
+<footer class="site-footer"><div class="container"><div class="footer-top"><div><div class="footer-brand">Journey Roasters</div><p class="footer-tagline">Coffee for the road ahead.</p></div><div class="footer-cols"><div class="footer-col"><h4>Shop</h4><a href="shop.html">All Coffee</a><a href="journey-roast.html">Journey Roast</a><a href="first-light.html">First Light</a></div><div class="footer-col"><h4>Learn</h4><a href="/#story">Our Story</a><a href="/#brewing">Brewing</a><a href="/#reviews">Reviews</a></div><div class="footer-col"><h4>Contact</h4><a href="mailto:clowe2605@gmail.com">clowe2605@gmail.com</a></div></div></div><div class="footer-bottom"><span id="footerYear">© 2026 Journey Roasters. All rights reserved.</span><span>Roasted in small batches, always.</span></div></div></footer>
 <script>
-  // Mobile nav
-  (function () {
-    var toggle = document.getElementById('navToggle');
-    var nav = document.getElementById('mobileNav');
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      toggle.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-  })();
-  document.getElementById('footerYear').textContent = '© ' + new Date().getFullYear() + ' Journey Roasters. All rights reserved.';
-
-  // Personalise for the coffee that sent the visitor here (?coffee=journey-roast | first-light)
-  (function () {
-    var COFFEES = {
-      'journey-roast': { name: 'Journey Roast', page: 'journey-roast.html', blurb: 'our Brazilian dark roast' },
-      'first-light':   { name: 'First Light',   page: 'first-light.html',   blurb: 'our Colombian medium roast' }
-    };
-    var other = { 'journey-roast': 'first-light', 'first-light': 'journey-roast' };
-
-    var params = new URLSearchParams(location.search);
-    var key = params.get('coffee');
-    if (!COFFEES[key]) return; // unknown or missing: keep the generic page
-    var c = COFFEES[key];
-    var o = COFFEES[other[key]];
-
-    document.title = c.name + ' is Sold Out | Journey Roasters';
-    document.getElementById('oosTitle').textContent = c.name + ' is sold out';
-    document.getElementById('oosLede').textContent =
-      'We roast in small batches, and ' + c.name + ' has sold through for now. The next roast is on its way.';
-    var img = document.getElementById('oosImg');
-    img.src = 'images/products/' + key + '/main.jpg';
-    img.alt = c.name + ' coffee bag';
-    var otherBtn = document.getElementById('oosOtherBtn');
-    otherBtn.textContent = 'Try ' + o.name + ' instead';
-    otherBtn.href = o.page;
-    document.getElementById('oosNotify').href =
-      'mailto:clowe2605@gmail.com?subject=' + encodeURIComponent('Notify me when ' + c.name + ' is back in stock');
-
-    // If it came back in stock, say so (and if the other coffee is out too, send them to the shop instead).
-    fetch('/api/stock').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d) return;
-      if (d[key] && d[key].inStock === true) {
-        document.getElementById('oosBackName').textContent = c.name;
-        document.getElementById('oosBackLink').href = c.page;
-        document.getElementById('oosBack').classList.add('is-shown');
-      }
-      if (d[other[key]] && d[other[key]].inStock === false) {
-        otherBtn.textContent = 'Back to the shop';
-        otherBtn.href = 'shop.html';
-      }
-    }).catch(function () {});
-  })();
+const navToggle=document.getElementById('navToggle');const mobileNav=document.getElementById('mobileNav');navToggle.addEventListener('click',()=>{const open=mobileNav.classList.toggle('is-open');navToggle.classList.toggle('is-open',open);navToggle.setAttribute('aria-expanded',String(open))});mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileNav.classList.remove('is-open');navToggle.classList.remove('is-open');navToggle.setAttribute('aria-expanded','false')}));
+const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const galleryMainImg=document.getElementById('galleryMainImg');document.querySelectorAll('.gallery-thumb').forEach(thumb=>{thumb.addEventListener('click',()=>{document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('is-active'));thumb.classList.add('is-active');const src=thumb.getAttribute('data-view');if(src&&galleryMainImg)galleryMainImg.src=src})});
+let selectedSize='8oz';let selectedPrice=10.5;let selectedGrind=null;
+const sizeOptions=document.querySelectorAll('#sizeOptions .size-option');const grindOptions=document.querySelectorAll('#grindOptions .size-option');const totalPriceEl=document.getElementById('totalPrice');const stickyBarMeta=document.getElementById('stickyBarMeta');const stickyBarPrice=document.getElementById('stickyBarPrice');const formatValueEl=document.getElementById('formatValue');const grindHint=document.getElementById('grindHint');const addToCartBtn=document.getElementById('addToCartBtn');const stickyAddToCart=document.getElementById('stickyAddToCart');
+function formatPrice(n){return n%1===0?`$${n}`:`$${n.toFixed(2)}`}
+function updateTotals(){totalPriceEl.textContent=formatPrice(selectedPrice);stickyBarPrice.textContent=formatPrice(selectedPrice);const sizeLabel=selectedSize==='8oz'?'8 oz':'1 lb';const grindLabel=selectedGrind==='ground'?'Ground':selectedGrind==='whole'?'Whole Bean':'Pick Grind';stickyBarMeta.textContent=`${sizeLabel} · ${grindLabel} · Medium Roast`;if(formatValueEl)formatValueEl.textContent=selectedGrind?grindLabel:'—';addToCartBtn.textContent=selectedGrind?'Add to Cart':'Select a Grind to Continue';stickyAddToCart.textContent=selectedGrind?'Add to Cart':'Pick Grind'}
+sizeOptions.forEach(opt=>{opt.addEventListener('click',()=>{sizeOptions.forEach(o=>o.classList.remove('is-active'));opt.classList.add('is-active');selectedSize=opt.getAttribute('data-size');selectedPrice=Number(opt.getAttribute('data-price'));updateTotals()})});
+grindOptions.forEach(opt=>{opt.addEventListener('click',()=>{grindOptions.forEach(o=>o.classList.remove('is-active'));opt.classList.add('is-active');selectedGrind=opt.getAttribute('data-grind');grindHint.classList.remove('is-shown');addToCartBtn.classList.remove('is-disabled');stickyAddToCart.classList.remove('is-disabled');updateTotals()})});
+const STRIPE_LINKS={'8oz':{whole:'https://buy.stripe.com/14A6oI7FH9xSeLEfx0fMA06',ground:'https://buy.stripe.com/dRm7sM4tv5hCdHA4SmfMA0a'},'1lb':{whole:'https://buy.stripe.com/8x28wQ1hj11m9rk70ufMA07',ground:'https://buy.stripe.com/fZu7sM9NP7pKdHA1GafMA0b'}};function goToCheckout(){if(!selectedGrind){grindHint.classList.add('is-shown');document.getElementById('grindOptions').scrollIntoView({behavior:'smooth',block:'center'});return}const sizeLinks=STRIPE_LINKS[selectedSize]||STRIPE_LINKS['8oz'];window.location.href=sizeLinks[selectedGrind]||sizeLinks.whole}function needGrind(){grindHint.classList.add('is-shown');document.getElementById('grindOptions').scrollIntoView({behavior:'smooth',block:'center'})}function addToCart(){if(!selectedGrind)return needGrind();if(!window.JRCart)return goToCheckout();JRCart.add({coffee:'first-light',size:selectedSize,grind:selectedGrind,qty:1})}function buyNow(){if(selectedGrind&&window.JRTrack)JRTrack.event('begin_checkout',{coffee:'first-light',size:selectedSize,grind:selectedGrind,qty:1});goToCheckout()}document.getElementById('addToCartBtn').addEventListener('click',addToCart);document.getElementById('stickyAddToCart').addEventListener('click',addToCart);document.getElementById('buyNowBtn').addEventListener('click',buyNow);
+const stickyBar=document.getElementById('stickyBar');const mainCta=document.getElementById('mainPurchaseCta');const stickyObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{stickyBar.classList.toggle('is-shown',!entry.isIntersecting&&entry.boundingClientRect.top<0)})},{threshold:0});stickyObserver.observe(mainCta);document.getElementById('footerYear').textContent=`© ${new Date().getFullYear()} Journey Roasters. All rights reserved.`;
 </script>
 </body>
 </html>
