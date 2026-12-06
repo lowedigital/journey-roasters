@@ -1,5 +1,5 @@
 /*
- * Journey Roasters â€” phone layer.
+ * Journey Roasters — phone layer.
  * Loaded only on screens up to 700px wide (see the <link media> in each page),
  * so desktop and tablet are untouched. On a phone the site works like an app:
  * a bottom tab bar, swipeable cards, and a bottom-sheet cart.
@@ -99,14 +99,14 @@ body{ padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom)); }
 .buy-assure{ justify-content:flex-start; margin-top:22px; }
 .coffee-more{ text-align:left; margin-top:30px; }
 
-/* why â†’ list rows */
+/* why → list rows */
 section{ padding:44px 0; }
 .why-grid{ gap:0; }
 .why-item{ display:grid; grid-template-columns:44px 1fr; gap:2px 14px; text-align:left; padding:18px 0; border-bottom:1px solid var(--m-line); }
 .why-icon{ grid-row:1 / 3; width:34px; height:34px; margin:2px 0 0; }
 .why-item p{ max-width:none; margin:0; }
 
-/* brewing â†’ tabs */
+/* brewing → tabs */
 .m-tabs{ display:flex; gap:8px; margin:0 0 14px; overflow-x:auto; scrollbar-width:none; }
 .m-tabs::-webkit-scrollbar{ display:none; }
 .m-tabs button{ flex:0 0 auto; min-height:44px; padding:0 20px; border:1px solid rgba(15,15,15,.16); border-radius:22px; background:#fff; color:#222; font:400 13.5px Inter,sans-serif; cursor:pointer; }
@@ -169,3 +169,8 @@ section.alt-roast{ padding:34px 0; }
 /* ---------- out-of-stock / thank-you ---------- */
 .oos{ padding-top:84px; }
 .m-more{ align-self:flex-start; }
+
+/* reviews */
+.rev-summary{ justify-content:flex-start; }
+.reviews-grid{ align-items:flex-start; }
+.review-card{ padding:22px 20px; }
