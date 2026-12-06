@@ -30,6 +30,21 @@
   th,td{ padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
   th:first-child,td:first-child{ text-align:left; }
   th{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+  .stock{ margin:8px 0 6px; }
+  .stock h2{ font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:26px; margin:0 0 4px; }
+  .stock-row{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 18px; margin-top:10px; background:var(--cream); border-radius:2px; }
+  .stock-row b{ display:block; font-weight:500; }
+  .stock-row small{ color:var(--muted); font-size:13px; }
+  .switch{ display:flex; align-items:center; gap:12px; background:none; border:0; padding:0; min-height:44px; cursor:pointer; font:500 13px Inter,sans-serif; color:var(--text); letter-spacing:0; text-transform:none; }
+  .switch .track{ position:relative; width:52px; height:30px; border-radius:30px; background:#b9534a; transition:background .2s; flex:none; }
+  .switch .track::after{ content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .switch[aria-checked="true"] .track{ background:#4a8f5b; }
+  .switch[aria-checked="true"] .track::after{ transform:translateX(22px); }
+  .switch:disabled{ opacity:.6; cursor:wait; }
+  .switch:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .stock-msg{ font-size:13px; color:var(--muted); min-height:20px; margin-top:8px; }
+  .stock-msg.bad{ color:#8a2d2d; }
+  hr.sep{ border:0; border-top:1px solid var(--line); margin:28px 0 6px; }
   [hidden]{ display:none !important; }
 </style>
 </head>
@@ -46,6 +61,16 @@
   <div class="err" id="err" role="alert"></div>
 
   <div id="out" hidden>
+    <div class="stock">
+      <h2>In stock / out of stock</h2>
+      <p class="muted">Flip a switch and that coffee shows as sold out across the site (cards, links and the product page). It takes effect within about a minute.</p>
+      <div class="stock-row"><div><b>Journey Roast</b><small>Brazil dark roast</small></div>
+        <button type="button" class="switch" role="switch" aria-checked="true" data-coffee="journey-roast"><span class="track"></span><span class="lbl">In stock</span></button></div>
+      <div class="stock-row"><div><b>First Light</b><small>Colombia medium roast</small></div>
+        <button type="button" class="switch" role="switch" aria-checked="true" data-coffee="first-light"><span class="track"></span><span class="lbl">In stock</span></button></div>
+      <div class="stock-msg" id="stockMsg" role="status"></div>
+    </div>
+    <hr class="sep">
     <div class="range" role="group" aria-label="Date range">
       <button type="button" data-d="7" class="on">Last 7 days</button>
       <button type="button" data-d="30">Last 30 days</button>
@@ -82,17 +107,47 @@
   }
   function card(t, n, s) { return '<div class="card"><h2>' + t + '</h2><div class="n">' + n + '</div><div class="s">' + s + '</div></div>'; }
 
+  var savedPw = '';
+  function paintSwitch(btn, inStock) {
+    btn.setAttribute('aria-checked', String(inStock));
+    btn.querySelector('.lbl').textContent = inStock ? 'In stock' : 'Out of stock';
+  }
+  [].forEach.call(document.querySelectorAll('.switch'), function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-checked') !== 'true', msg = document.getElementById('stockMsg'), name = btn.parentNode.querySelector('b').textContent;
+      btn.disabled = true; msg.className = 'stock-msg'; msg.textContent = 'Saving\u2026';
+      fetch('/api/stock-admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-stats-password': savedPw },
+        body: JSON.stringify({ coffee: btn.getAttribute('data-coffee'), inStock: next }) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) {
+          [].forEach.call(document.querySelectorAll('.switch'), function (b) { var c = d[b.getAttribute('data-coffee')]; if (c) paintSwitch(b, c.inStock); });
+          msg.textContent = 'Saved. ' + name + ' is now ' + (next ? 'in stock' : 'out of stock') + ' on the site (give it about a minute).';
+        })
+        .catch(function () { msg.className = 'stock-msg bad'; msg.textContent = 'That didn\u2019t save. Nothing changed, so please try again.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
+  function showNumbersProblem(msg) {
+    document.getElementById('cards').innerHTML = '<div class="card" style="grid-column:1/-1"><h2>Numbers</h2><div class="s">' + msg + '</div></div>';
+    document.getElementById('rows').innerHTML = '';
+  }
   function fetchStats(pw) {
     err.textContent = '';
-    return fetch('/api/stats', { headers: { 'x-stats-password': pw } }).then(function (r) {
-      if (r.status === 401) throw new Error('That password isn’t right.');
-      if (r.status === 503) throw new Error('Stats aren’t set up yet (see SETUP-CART-AND-ANALYTICS.md).');
-      if (!r.ok) throw new Error('Couldn’t load the numbers. Try again in a minute.');
-      return r.json();
-    }).then(function (d) {
-      days = d.days || []; out.hidden = false; document.getElementById('login').hidden = true;
+    // Sign in with the stock endpoint first (it checks the same password), then load the numbers.
+    return fetch('/api/stock-admin', { headers: { 'x-stats-password': pw } }).then(function (r) {
+      if (r.status === 401) throw new Error('That password isn\u2019t right.');
+      if (r.status === 503) throw new Error('This page isn\u2019t set up yet (see SETUP-CART-AND-ANALYTICS.md).');
+      return r.ok ? r.json() : {};
+    }).then(function (stock) {
+      savedPw = pw; out.hidden = false; document.getElementById('login').hidden = true;
       try { sessionStorage.setItem('jr-stats-pw', pw); } catch (e) {}
-      draw();
+      [].forEach.call(document.querySelectorAll('.switch'), function (b) { var c = stock[b.getAttribute('data-coffee')]; if (c) paintSwitch(b, c.inStock); });
+      if (!stock['journey-roast']) { var m = document.getElementById('stockMsg'); m.textContent = 'Couldn\u2019t load the stock switches. Run website_stock_switch.sql in Supabase, then reload.'; m.className = 'stock-msg bad'; }
+      return fetch('/api/stats', { headers: { 'x-stats-password': pw } }).then(function (r) {
+        if (!r.ok) { showNumbersProblem('Numbers aren\u2019t available yet. Check the Supabase table and Vercel variables, then redeploy.'); return; }
+        return r.json().then(function (d) { days = d.days || []; draw(); });
+      });
     }).catch(function (e) { err.textContent = e.message; try { sessionStorage.removeItem('jr-stats-pw'); } catch (x) {} });
   }
   document.getElementById('login').addEventListener('submit', function (e) { e.preventDefault(); fetchStats(pwEl.value); });

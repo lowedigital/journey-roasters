@@ -13,7 +13,7 @@
     'first-light': /(^|\/)first-light(\.html)?$/i
   };
   var CACHE_KEY = 'jr-stock-v1';
-  var CACHE_MS = 60 * 1000;
+  var CACHE_MS = 20 * 1000;
 
   function readCache() {
     try {
