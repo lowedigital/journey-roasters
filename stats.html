@@ -108,6 +108,13 @@
   function card(t, n, s) { return '<div class="card"><h2>' + t + '</h2><div class="n">' + n + '</div><div class="s">' + s + '</div></div>'; }
 
   var savedPw = '';
+  function stockProblem(hint) {
+    if (hint === 'table_missing') return 'Nothing changed. The stock table doesn\u2019t exist in Supabase yet. Run website_stock_switch.sql in the Supabase SQL Editor, then try again.';
+    if (hint === 'no_permission') return 'Nothing changed. Supabase says the secret key has no permission on the stock table. Run website_stock_switch.sql again (it now ends with the permission lines), then try again.';
+    if (hint === 'key_rejected') return 'Nothing changed. Supabase rejected the key. In Vercel, check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (the secret key, not the publishable one), then redeploy.';
+    if (hint === 'password') return 'Nothing changed. The password was refused. Reload the page and sign in again.';
+    return 'That didn\u2019t save. Nothing changed, so please try again. If it keeps happening, check the Vercel logs for \u201cstock-admin failed\u201d.';
+  }
   function paintSwitch(btn, inStock) {
     btn.setAttribute('aria-checked', String(inStock));
     btn.querySelector('.lbl').textContent = inStock ? 'In stock' : 'Out of stock';
@@ -118,12 +125,15 @@
       btn.disabled = true; msg.className = 'stock-msg'; msg.textContent = 'Saving\u2026';
       fetch('/api/stock-admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-stats-password': savedPw },
         body: JSON.stringify({ coffee: btn.getAttribute('data-coffee'), inStock: next }) })
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (r) {
+          if (r.ok) return r.json();
+          return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(); e.hint = j.hint || (r.status === 401 ? 'password' : ''); e.detail = j.detail || ('HTTP ' + r.status); throw e; });
+        })
         .then(function (d) {
           [].forEach.call(document.querySelectorAll('.switch'), function (b) { var c = d[b.getAttribute('data-coffee')]; if (c) paintSwitch(b, c.inStock); });
           msg.textContent = 'Saved. ' + name + ' is now ' + (next ? 'in stock' : 'out of stock') + ' on the site (give it about a minute).';
         })
-        .catch(function () { msg.className = 'stock-msg bad'; msg.textContent = 'That didn\u2019t save. Nothing changed, so please try again.'; })
+        .catch(function (e) { msg.className = 'stock-msg bad'; msg.textContent = stockProblem(e && e.hint) + (e && e.detail ? '  Details: ' + e.detail : ''); })
         .then(function () { btn.disabled = false; });
     });
   });
@@ -138,12 +148,12 @@
     return fetch('/api/stock-admin', { headers: { 'x-stats-password': pw } }).then(function (r) {
       if (r.status === 401) throw new Error('That password isn\u2019t right.');
       if (r.status === 503) throw new Error('This page isn\u2019t set up yet (see SETUP-CART-AND-ANALYTICS.md).');
-      return r.ok ? r.json() : {};
+      return r.ok ? r.json() : r.json().catch(function () { return {}; }).then(function (j) { return { _hint: j.hint || 'unknown', _detail: j.detail || ('HTTP ' + r.status) }; });
     }).then(function (stock) {
       savedPw = pw; out.hidden = false; document.getElementById('login').hidden = true;
       try { sessionStorage.setItem('jr-stats-pw', pw); } catch (e) {}
       [].forEach.call(document.querySelectorAll('.switch'), function (b) { var c = stock[b.getAttribute('data-coffee')]; if (c) paintSwitch(b, c.inStock); });
-      if (!stock['journey-roast']) { var m = document.getElementById('stockMsg'); m.textContent = 'Couldn\u2019t load the stock switches. Run website_stock_switch.sql in Supabase, then reload.'; m.className = 'stock-msg bad'; }
+      if (!stock['journey-roast']) { var m = document.getElementById('stockMsg'); m.textContent = stock._hint ? stockProblem(stock._hint) + '  Details: ' + stock._detail : 'Couldn\u2019t load the stock switches. Run website_stock_switch.sql in Supabase, then reload.'; m.className = 'stock-msg bad'; }
       return fetch('/api/stats', { headers: { 'x-stats-password': pw } }).then(function (r) {
         if (!r.ok) { showNumbersProblem('Numbers aren\u2019t available yet. Check the Supabase table and Vercel variables, then redeploy.'); return; }
         return r.json().then(function (d) { days = d.days || []; draw(); });
