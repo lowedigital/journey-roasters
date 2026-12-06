@@ -19,6 +19,24 @@ function supabase() {
   return { url, key };
 }
 
+// Supabase's newer keys (sb_publishable_... / sb_secret_...) are not JWTs and belong in the
+// `apikey` header only; older JWT-style keys are also sent as a Bearer token.
+function sbHeaders(key, extra) {
+  const h = Object.assign({ apikey: key }, extra || {});
+  if (!/^sb_/.test(key)) h.Authorization = `Bearer ${key}`;
+  return h;
+}
+
+// Constant-time check of the stats password sent in the x-stats-password header.
+function passwordOk(req) {
+  const expected = process.env.STATS_PASSWORD;
+  const given = req.headers['x-stats-password'] || '';
+  if (!expected || !given) return false;
+  const a = crypto.createHash('sha256').update(String(given)).digest();
+  const b = crypto.createHash('sha256').update(String(expected)).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
 async function readJson(req, limit = 20000) {
   // Vercel normally parses JSON bodies for us; handle a raw string/stream too.
   if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
@@ -55,16 +73,14 @@ async function insertEvents(rows, { ignoreDuplicates = false } = {}) {
   const qs = ignoreDuplicates ? '?on_conflict=stripe_session_id' : '';
   const r = await fetch(`${sb.url}/rest/v1/website_events${qs}`, {
     method: 'POST',
-    headers: {
-      apikey: sb.key,
-      Authorization: `Bearer ${sb.key}`,
+    headers: sbHeaders(sb.key, {
       'Content-Type': 'application/json',
       Prefer: ignoreDuplicates ? 'resolution=ignore-duplicates,return=minimal' : 'return=minimal',
-    },
+    }),
     body: JSON.stringify(rows),
     signal: AbortSignal.timeout(6000),
   });
   if (!r.ok) throw new Error(`Supabase insert ${r.status}: ${(await r.text()).slice(0, 200)}`);
 }
 
-module.exports = { COFFEES, SIZES, GRINDS, siteUrl, supabase, readJson, visitorHash, isBot, insertEvents };
+module.exports = { passwordOk, sbHeaders, COFFEES, SIZES, GRINDS, siteUrl, supabase, readJson, visitorHash, isBot, insertEvents };

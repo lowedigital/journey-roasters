@@ -1,60 +1,40 @@
 /**
  * GET /api/stock
  *
- * Tells the website which coffees are currently in stock. Reads the
- * `website_coffee_stock` view in Supabase (see supabase/website_coffee_stock.sql),
- * which the order-tracking system keeps accurate by marking each coffee lot as
- * "journey-roast" or "first-light".
+ * Tells the website which coffees are in stock. It reads the on/off switches in
+ * Supabase (table `website_stock_switch`, see supabase/website_stock_switch.sql),
+ * which you flip on the private stats page (stats.html).
  *
- * A coffee is OUT OF STOCK when its total pounds on hand is at or below the
- * threshold (default 2 lb).
+ * The answer only ever contains true/false per coffee. If anything goes wrong
+ * (not configured, Supabase down) it answers with an error, and the website
+ * treats that as "everything is in stock", so a hiccup never closes the shop.
  *
- * The response only ever contains true/false per coffee — never the actual
- * inventory numbers — so nothing sensitive reaches the browser.
- *
- * Vercel environment variables (Project -> Settings -> Environment Variables):
- *   SUPABASE_URL                  e.g. https://abcdxyz.supabase.co
- *   SUPABASE_ANON_KEY             the project's public "anon" key (the view is
- *                                 the only thing this key can read — see the SQL file)
- *   OUT_OF_STOCK_AT_OR_BELOW_LBS  optional, defaults to 2
+ * Needs (Vercel env vars): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  */
-
-const COFFEES = ['journey-roast', 'first-light'];
-
-function threshold() {
-  const n = parseFloat(process.env.OUT_OF_STOCK_AT_OR_BELOW_LBS);
-  return Number.isFinite(n) ? n : 2;
-}
+const { COFFEES, supabase, sbHeaders } = require('./_lib');
 
 module.exports = async function handler(req, res) {
-  const url = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-  const key = process.env.SUPABASE_ANON_KEY;
-
-  if (!url || !key) {
+  const sb = supabase();
+  if (!sb) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({ error: 'stock_not_configured' });
   }
-
   try {
-    const r = await fetch(`${url}/rest/v1/website_coffee_stock?select=coffee,lbs_on_hand`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    const r = await fetch(`${sb.url}/rest/v1/website_stock_switch?select=coffee,in_stock`, {
+      headers: sbHeaders(sb.key),
       signal: AbortSignal.timeout(5000),
     });
     if (!r.ok) throw new Error(`Supabase responded ${r.status}`);
     const rows = await r.json();
 
-    const limit = threshold();
     const out = {};
     for (const coffee of COFFEES) {
       const row = rows.find((x) => x.coffee === coffee);
-      const lbs = row ? Number(row.lbs_on_hand) : NaN;
-      // If the order-tracking data is missing or unreadable for a coffee we
-      // leave it IN STOCK, so a data hiccup never takes the shop offline.
-      out[coffee] = { inStock: Number.isFinite(lbs) ? lbs > limit : true };
+      // A missing row means "never switched off", so it stays in stock.
+      out[coffee] = { inStock: row ? row.in_stock !== false : true };
     }
-
-    // Edge-cache for a minute so Supabase isn't hit on every page view.
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    // Short edge cache so a flipped switch reaches the site within seconds.
+    res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=20');
     return res.status(200).json(out);
   } catch (err) {
     console.error('stock lookup failed:', err && err.message);
