@@ -8,11 +8,24 @@
  */
 const { COFFEES, supabase, sbHeaders, passwordOk, readJson } = require('./_lib');
 
+// Turn a failed Supabase answer into a short, plain reason the stats page can show.
+async function fail(r, what) {
+  let body = '';
+  try { body = (await r.text()).slice(0, 300); } catch (e) {}
+  let hint = 'unknown';
+  if (r.status === 404 || /PGRST205|42P01|does not exist|schema cache/i.test(body)) hint = 'table_missing';
+  else if (/42501|permission denied/i.test(body)) hint = 'no_permission';
+  else if (r.status === 401 || r.status === 403 || /Invalid API key|JWT/i.test(body)) hint = 'key_rejected';
+  const e = new Error(`${what} ${r.status} ${body}`);
+  e.hint = hint; e.status = r.status;
+  return e;
+}
+
 async function readAll(sb) {
   const r = await fetch(`${sb.url}/rest/v1/website_stock_switch?select=coffee,in_stock`, {
     headers: sbHeaders(sb.key), signal: AbortSignal.timeout(6000),
   });
-  if (!r.ok) throw new Error(`Supabase read ${r.status}`);
+  if (!r.ok) throw await fail(r, 'Supabase read');
   const rows = await r.json();
   const out = {};
   for (const c of COFFEES) { const row = rows.find((x) => x.coffee === c); out[c] = { inStock: row ? row.in_stock !== false : true }; }
@@ -37,13 +50,15 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify([{ coffee: b.coffee, in_stock: b.inStock, updated_at: new Date().toISOString() }]),
         signal: AbortSignal.timeout(6000),
       });
-      if (!r.ok) throw new Error(`Supabase write ${r.status}`);
+      if (!r.ok) throw await fail(r, 'Supabase write');
     } else if (req.method !== 'GET') {
       return res.status(405).json({ error: 'method_not_allowed' });
     }
     return res.status(200).json(await readAll(sb));
   } catch (err) {
     console.error('stock-admin failed:', err && err.message);
-    return res.status(502).json({ error: 'unavailable' });
+    const cause = err && err.cause && (err.cause.code || err.cause.message) ? ` (${err.cause.code || err.cause.message})` : '';
+    // Only the signed-in admin sees this; it never contains keys, just what Supabase answered.
+    return res.status(502).json({ error: 'unavailable', hint: (err && err.hint) || 'unknown', detail: String((err && err.message) || err).slice(0, 240) + cause });
   }
 };
