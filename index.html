@@ -481,13 +481,26 @@
   .journey-overlay p{ color:rgba(255,255,255,0.72); margin-top:12px; font-size:15px; line-height:1.7; }
 
   /* Reviews */
-  .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
-  @media(max-width:900px){ .reviews-grid{ grid-template-columns:1fr; } }
-  .review-card{ background:var(--white); border:1px solid var(--line); padding:26px; border-radius:2px; }
+  .reviews-grid{ display:flex; align-items:flex-start; gap:20px; overflow-x:auto; padding:4px 2px 18px; scroll-snap-type:x mandatory; scroll-padding:0 2px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:var(--gold) var(--line); outline-offset:4px; }
+  .reviews-grid::-webkit-scrollbar{ height:6px; }
+  .reviews-grid::-webkit-scrollbar-thumb{ background:var(--gold); border-radius:6px; }
+  .reviews-grid::-webkit-scrollbar-track{ background:var(--line); border-radius:6px; }
+  .review-card{ flex:0 0 min(340px,82%); scroll-snap-align:start; margin:0; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); padding:26px; border-radius:2px; }
   .stars{ display:flex; gap:4px; color:var(--gold); }
   .stars svg{ width:14px; height:14px; }
-  .review-card p.quote{ margin-top:12px; font-size:15px; color:var(--text); line-height:1.7; font-style:italic; font-family:'Cormorant Garamond',serif; font-size:18.5px; }
-  .review-author{ margin-top:14px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
+  .review-card.is-long{ flex-basis:min(560px,86%); }
+  @media(max-width:700px){ .review-card.is-long{ flex-basis:80vw; } }
+  .review-card .quote{ margin:12px 0 0; color:var(--text); line-height:1.6; font-style:italic; font-family:'Cormorant Garamond',serif; font-size:19px; }
+  .review-author{ margin-top:16px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
+  .review-src{ text-transform:none; letter-spacing:0.02em; color:var(--text-muted); opacity:.8; }
+  .rev-summary{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin-top:14px !important; font-size:14px !important; color:var(--text) !important; }
+  .rev-summary .stars{ gap:2px; }
+  .rev-summary strong{ font-weight:500; }
+  .rev-summary a{ color:var(--black); border-bottom:1px solid var(--gold); }
+  .rev-nav{ display:flex; justify-content:flex-end; gap:10px; margin-top:4px; }
+  .rev-nav button{ width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:#fff; font-size:18px; color:var(--black); cursor:pointer; transition:border-color .3s var(--ease); }
+  .rev-nav button:hover{ border-color:var(--gold); }
+  @media(max-width:700px){ .rev-nav{ display:none; } }
 
   /* Newsletter */
   .newsletter{ text-align:center; }
@@ -803,41 +816,58 @@
     <div class="section-head reveal">
       <span class="eyebrow">Reviews</span>
       <h2>What people are saying.</h2>
+      <p class="rev-summary"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></span><strong>5.0</strong> from 9 reviews on Google · <a href="https://www.google.com/search?q=Journey+Roasters+Danville+IN+reviews" target="_blank" rel="noopener">See them on Google</a></p>
     </div>
-    <div class="reviews-grid">
-      <div class="review-card reveal">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-        </div>
-        <p class="quote">"Our family LOVES Journey Roasters - some of the most fresh coffee on the Westside of Indy. Subtle, nutty undertones that are sure not to disappoint. You won’t need that coffee shop fix after a bag of this coffee. :)"</p>
-        <p class="review-author">— Julie Carter, Danville IN</p>
-      </div>
-      <div class="review-card reveal reveal-delay-1">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-        </div>
-        <p class="quote">"Better than Starbucks."</p>
-        <p class="review-author">— Ashlee L., Brownsburg IN</p>
-      </div>
-      <div class="review-card reveal reveal-delay-2">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg>
-        </div>
-        <p class="quote">"Smooth, chocolate, zero bitter. Their Brazilian is roasted to PERFECTION!"</p>
-        <p class="review-author">— Katie L., Danville IN</p>
-      </div>
+    <div class="reviews-grid" id="reviewsScroller" tabindex="0" role="region" aria-label="Customer reviews from Google. Scroll sideways to read more.">
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Great service and wonderful coffee! Love the small batch.”</blockquote>
+        <figcaption class="review-author">Karen and John Lefebvre <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Great coffee! Perfect for my morning start.”</blockquote>
+        <figcaption class="review-author">Kiley Hensiek <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Journey Roasters makes excellent coffee beans - full of flavor and depth. Can’t wait to order again and again and again!”</blockquote>
+        <figcaption class="review-author">Kellie Ellis <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“This coffee tastes good!”</blockquote>
+        <figcaption class="review-author">Sara Ridlen <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“I had an opportunity to try one of the small batches and I really enjoyed it! It was roasted to be brewed coffee, but I also tried it in my espresso maker and it made a really good shot too. I would definitely get it again!”</blockquote>
+        <figcaption class="review-author">Adam Harger <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card is-long">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“As an avid coffee drinker—and admittedly, a bit of a coffee snob—I am incredibly impressed by Journey Roaster’s “First Light Colombia.” This single-origin bean delivers on every level. The experience started the moment I ran it through my burr grinder, immediately filling my kitchen with a rich, inviting aroma that continued to delight throughout the brewing process in my drip machine. On the palate, it is exceptionally smooth, perfectly balanced, and completely free of harsh acidity or bitterness. The clean finish leaves no unpleasant aftertaste, just a beautifully smooth conclusion to a stellar cup. This coffee is delightfully lovely, and I highly recommend it to anyone who appreciates a quality roast.”</blockquote>
+        <figcaption class="review-author">Kelsie Rodman <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Excellent coffee! Journey Roasters dark roast has just replaced my typical Starbucks dark roast.”</blockquote>
+        <figcaption class="review-author">Ashlee <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Our family LOVES Journey Coffee Roasters - some of the most fresh coffee on the Westside of Indy. Subtle, nutty undertones that are sure not to disappoint. You won’t need that coffee shop fix after a bag of this coffee. :)”</blockquote>
+        <figcaption class="review-author">Julie Carter <span class="review-src">· Google review</span></figcaption>
+      </figure>
+      <figure class="review-card">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.8 6.4.6-4.8 4.3 1.4 6.3L10 14.8l-5.6 3.2 1.4-6.3L1 7.4l6.4-.6z"/></svg></div>
+        <blockquote class="quote">“Delicious fresh roasted beans! Highly recommend”</blockquote>
+        <figcaption class="review-author">Katie Lowe <span class="review-src">· Google review</span></figcaption>
+      </figure>
+    </div>
+    <div class="rev-nav" aria-hidden="true">
+      <button type="button" id="revPrev" tabindex="-1" aria-label="Previous reviews">&larr;</button>
+      <button type="button" id="revNext" tabindex="-1" aria-label="Next reviews">&rarr;</button>
     </div>
   </div>
 </section>
@@ -1081,6 +1111,15 @@
         newsletterSubmitBtn.textContent = 'Subscribe';
       });
   });
+
+
+  // Reviews: arrow buttons scroll the row (desktop); touch/trackpad scroll works natively
+  (function(){
+    var row=document.getElementById('reviewsScroller'); if(!row) return;
+    function step(dir){ var c=row.querySelector('.review-card'); row.scrollBy({left:dir*(c?c.offsetWidth+20:340),behavior:'smooth'}); }
+    document.getElementById('revPrev').addEventListener('click',function(){step(-1)});
+    document.getElementById('revNext').addEventListener('click',function(){step(1)});
+  })();
 
   // Footer year
   document.getElementById('footerYear').textContent = `© ${new Date().getFullYear()} Journey Roasters. All rights reserved.`;
