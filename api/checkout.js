@@ -1,5 +1,6 @@
 /**
- * POST /api/checkout   { items: [{ coffee, size, grind, qty }] }
+ * POST /api/checkout   { items: [{ coffee, size, grind, qty }], delivery?: 'ship' | 'pickup' }
+ * GET  /api/checkout   -> { pickup: true|false }  (is local pickup set up?)
  *   -> { url }  (a Stripe Checkout page holding the whole cart)
  *
  * Needs (Vercel env vars):
@@ -7,6 +8,7 @@
  * Optional:
  *   STRIPE_SHIPPING_RATE_FREE       Stripe Shipping Rate id (shr_...) used when the cart is at/over the free-shipping amount
  *   STRIPE_SHIPPING_RATE_STANDARD   Stripe Shipping Rate id (shr_...) used for smaller carts
+ *   STRIPE_SHIPPING_RATE_PICKUP     Stripe Shipping Rate id (shr_...) for local porch pickup, offered as a second choice
  *   FREE_SHIPPING_MIN_CENTS         default 4000 ($40.00)
  *   CHECKOUT_COLLECT_SHIPPING       set to "false" to skip the shipping-address step (e.g. local pickup only)
  *   SITE_URL                        default https://www.journeyroasting.com
@@ -80,14 +82,19 @@ function form(params) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  // The cart asks what delivery choices exist (so it only shows pickup when it is set up).
+  if (req.method === 'GET') return res.status(200).json({ pickup: !!process.env.STRIPE_SHIPPING_RATE_PICKUP });
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'checkout_not_configured' });
 
-  let lines;
+  let lines, pickup = false;
   try {
-    lines = validate((await readJson(req)).items);
+    const body = await readJson(req);
+    lines = validate(body.items);
+    pickup = body.delivery === 'pickup';
   } catch (e) { lines = null; }
   if (!lines) return res.status(400).json({ error: 'invalid_cart' });
+  if (pickup && !process.env.STRIPE_SHIPPING_RATE_PICKUP) return res.status(400).json({ error: 'pickup_unavailable' });
 
   let prices = {};
   try { prices = await resolvePrices(); } catch (err) {
@@ -116,11 +123,18 @@ module.exports = async function handler(req, res) {
     params.push([`line_items[${i}][quantity]`, qty]);
   });
 
-  if (process.env.CHECKOUT_COLLECT_SHIPPING !== 'false') {
+  if (process.env.CHECKOUT_COLLECT_SHIPPING !== 'false' || pickup) {
     params.push(['shipping_address_collection[allowed_countries][0]', 'US']);
-    const min = Number(process.env.FREE_SHIPPING_MIN_CENTS) || 4000;
-    const rate = subtotal >= min ? process.env.STRIPE_SHIPPING_RATE_FREE : process.env.STRIPE_SHIPPING_RATE_STANDARD;
-    if (rate) params.push(['shipping_options[0][shipping_rate]', rate]);
+    if (pickup) {
+      // The customer chose "local porch pickup" in the cart: offer only the pickup rate.
+      params.push(['shipping_options[0][shipping_rate]', process.env.STRIPE_SHIPPING_RATE_PICKUP]);
+      params.push(['custom_text[shipping_address][message]',
+        'Local porch pickup near Danville, IN: enter your address so we can contact you. We\'ll email you to arrange the pickup.']);
+    } else {
+      const min = Number(process.env.FREE_SHIPPING_MIN_CENTS) || 4000;
+      const rate = subtotal >= min ? process.env.STRIPE_SHIPPING_RATE_FREE : process.env.STRIPE_SHIPPING_RATE_STANDARD;
+      if (rate) params.push(['shipping_options[0][shipping_rate]', rate]);
+    }
   }
 
   try {
