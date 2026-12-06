@@ -43,6 +43,8 @@
     } catch (e) { return []; }
   }
   var items = load();
+  var delivery = 'ship', pickupOk = false, pickupAsked = false;
+  try { if (localStorage.getItem('jr-delivery') === 'pickup') delivery = 'pickup'; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} changed(); }
   function count() { return items.reduce(function (n, i) { return n + i.qty; }, 0); }
   function subtotal() { return items.reduce(function (n, i) { return n + PRICE[i.size] * i.qty; }, 0); }
@@ -93,6 +95,14 @@
 .jrc-go:disabled{opacity:.6;cursor:wait}\
 .jrc-err{margin-top:12px;font-size:13px;color:#8a2d2d;line-height:1.5}\
 .jrc-err a{text-decoration:underline}\
+.jrc-del{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}\
+.jrc-del legend{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B63;margin-bottom:8px;padding:0}\
+.jrc-del label{display:block;cursor:pointer;position:relative}\
+.jrc-del input{position:absolute;opacity:0;pointer-events:none}\
+.jrc-del label span{display:block;border:1px solid rgba(15,15,15,.16);border-radius:10px;padding:11px 12px;min-height:56px;font-size:13.5px;line-height:1.3}\
+.jrc-del label span small{display:block;color:#6B6B63;font-size:11.5px;margin-top:2px}\
+.jrc-del label.on span{border-color:#C7A25A;background:#F6F3EE}\
+.jrc-del input:focus-visible + span{outline:2px solid #C7A25A;outline-offset:2px}\
 .jrc :focus-visible{outline:2px solid #C7A25A;outline-offset:2px}\
 .nav-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:none;border:0;color:inherit;cursor:pointer}\
 .nav-cart svg{width:22px;height:22px}\
@@ -169,16 +179,35 @@
         '<div><div class="jrc-line">' + money(PRICE[it.size] * it.qty) + '</div><button type="button" class="jrc-rm" data-act="rm" data-i="' + i + '">Remove</button></div></div>';
     }).join('');
     var s = subtotal();
-    var ship = s >= FREE_SHIP ? 'You’ve unlocked free shipping.' : 'Add ' + money(FREE_SHIP - s) + ' more for free shipping.';
-    footEl.innerHTML = '<div class="jrc-ship">' + ship + '<div class="jrc-bar"><i style="width:' + Math.min(100, Math.round(s / FREE_SHIP * 100)) + '%"></i></div></div>' +
+    if (!pickupOk && delivery === 'pickup') delivery = 'ship';
+    var ship = delivery === 'pickup' ? 'Local porch pickup near Danville, IN. We’ll email you to arrange it.' :
+      (s >= FREE_SHIP ? 'You’ve unlocked free shipping.' : 'Add ' + money(FREE_SHIP - s) + ' more for free shipping.');
+    var bar = delivery === 'pickup' ? '' : '<div class="jrc-bar"><i style="width:' + Math.min(100, Math.round(s / FREE_SHIP * 100)) + '%"></i></div>';
+    var choice = pickupOk ? '<fieldset class="jrc-del"><legend>How would you like to get it?</legend>' +
+      '<label class="' + (delivery === 'ship' ? 'on' : '') + '"><input type="radio" name="jrcDel" value="ship"' + (delivery === 'ship' ? ' checked' : '') + '><span><b>Ship to me</b><small>Free over $40</small></span></label>' +
+      '<label class="' + (delivery === 'pickup' ? 'on' : '') + '"><input type="radio" name="jrcDel" value="pickup"' + (delivery === 'pickup' ? ' checked' : '') + '><span><b>Local porch pickup</b><small>Near Danville, IN</small></span></label></fieldset>' : '';
+    footEl.innerHTML = choice + '<div class="jrc-ship">' + ship + bar + '</div>' +
       '<div class="jrc-sub"><span>Subtotal</span><strong>' + money(s) + '</strong></div>' +
-      '<p class="jrc-note">Shipping is shown at checkout. You’ll review your full total on Stripe’s secure page before you pay.</p>' +
+      '<p class="jrc-note">' + (delivery === 'pickup' ? 'The pickup fee is shown at checkout. ' : 'Shipping is shown at checkout. ') + 'You’ll review your full total on Stripe’s secure page before you pay.</p>' +
       '<button class="jrc-go" type="button" id="jrcGo">Checkout</button><div class="jrc-err" id="jrcErr" role="alert"></div>';
     footEl.querySelector('#jrcGo').addEventListener('click', checkout);
+    [].forEach.call(footEl.querySelectorAll('input[name="jrcDel"]'), function (r) {
+      r.addEventListener('change', function () {
+        delivery = r.value; try { localStorage.setItem('jr-delivery', delivery); } catch (e) {}
+        render();
+      });
+    });
+  }
+
+  function askPickup() {
+    if (pickupAsked) return; pickupAsked = true;
+    fetch('/api/checkout').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { pickupOk = !!(d && d.pickup); render(); }).catch(function () {});
   }
 
   function open() {
     if (!root) return;
+    askPickup();
     lastFocus = document.activeElement;
     root.classList.add('is-open'); document.documentElement.style.overflow = 'hidden';
     panel.focus();
@@ -197,12 +226,12 @@
     track('begin_checkout', { qty: count() });
     var go = function (url) { window.location.href = url; };
     var fail = function () {
-      var only = items.length === 1 && items[0].qty === 1 ? LINKS[items[0].coffee + '|' + items[0].size + '|' + items[0].grind] : null;
+      var only = delivery === 'ship' && items.length === 1 && items[0].qty === 1 ? LINKS[items[0].coffee + '|' + items[0].size + '|' + items[0].grind] : null;
       if (only) return go(only);
       btn.disabled = false; btn.textContent = 'Checkout';
       err.innerHTML = 'We couldn’t open checkout just now. Please try again, or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and we’ll sort your order out.';
     };
-    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items }) })
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, delivery: delivery }) })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (d) { if (d && d.url) go(d.url); else fail(); })
       .catch(fail);
